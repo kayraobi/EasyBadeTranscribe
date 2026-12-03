@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.anthropic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>EasyBadeTranscribe</title>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 150 120" width="54" height="43" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fur" cx="50%" cy="38%" r="72%">
+              <stop offset="0%" stop-color="#f4e8cf"/><stop offset="100%" stop-color="#e2cc9f"/>
+            </radialGradient>
+          </defs>
+          <circle cx="31" cy="33" r="15" fill="url(#fur)" stroke="#ccb285" stroke-width="2"/>
+          <circle cx="31" cy="33" r="7" fill="#d9bd92"/>
+          <circle cx="83" cy="33" r="15" fill="url(#fur)" stroke="#ccb285" stroke-width="2"/>
+          <circle cx="83" cy="33" r="7" fill="#d9bd92"/>
+          <path d="M30 98 Q57 114 84 98 L86 120 L28 120 Z" fill="#f3f7fb" stroke="#cdd7e0" stroke-width="1"/>
+          <path d="M31 103 Q57 117 83 103" fill="none" stroke="#4a92e0" stroke-width="3"/>
+          <path d="M30 111 Q57 123 84 111" fill="none" stroke="#4a92e0" stroke-width="3"/>
+          <path d="M57 108 c-3 -4 -9 -1 -9 3 c0 4 9 9 9 9 c0 0 9 -5 9 -9 c0 -4 -6 -7 -9 -3 z" fill="#e23b43"/>
+          <ellipse cx="57" cy="60" rx="40" ry="36" fill="url(#fur)" stroke="#ccb285" stroke-width="2"/>
+          <ellipse cx="57" cy="72" rx="22" ry="17" fill="#f8f0dd"/>
+          <path d="M37 42 q6 -4 12 -1" fill="none" stroke="#8a6b47" stroke-width="2" stroke-linecap="round"/>
+          <path d="M65 41 q6 -3 12 1" fill="none" stroke="#8a6b47" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="43" cy="52" rx="4" ry="5.5" fill="#4a3526"/>
+          <ellipse cx="71" cy="52" rx="4" ry="5.5" fill="#4a3526"/>
+          <circle cx="44.4" cy="50" r="1.3" fill="#fff"/><circle cx="72.4" cy="50" r="1.3" fill="#fff"/>
+          <path d="M51 64 h12 l-6 6 z" fill="#5a3d28"/>
+          <ellipse cx="57" cy="81" rx="8" ry="6" fill="#3a2016">
+            <animate attributeName="ry" values="6;2.5;6;4;6.5;5" dur="0.85s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="57" cy="84" rx="4.5" ry="2.3" fill="#c66178"/>
+          <g font-family="ui-monospace, monospace" font-weight="700" font-size="12" fill="#27d16b">
+            <text x="72" y="84">1<animateTransform attributeName="transform" type="translate" from="0 0" to="58 -20" dur="2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.7;1" dur="2s" begin="0s" repeatCount="indefinite"/></text>
+            <text x="72" y="84">0<animateTransform attributeName="transform" type="translate" from="0 0" to="64 -8" dur="2s" begin=".33s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.7;1" dur="2s" begin=".33s" repeatCount="indefinite"/></text>
+            <text x="72" y="84">1<animateTransform attributeName="transform" type="translate" from="0 0" to="60 -28" dur="2s" begin=".66s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.7;1" dur="2s" begin=".66s" repeatCount="indefinite"/></text>
+            <text x="72" y="84">0<animateTransform attributeName="transform" type="translate" from="0 0" to="68 -4" dur="2s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.7;1" dur="2s" begin="1s" repeatCount="indefinite"/></text>
+            <text x="72" y="84">1<animateTransform attributeName="transform" type="translate" from="0 0" to="62 -16" dur="2s" begin="1.33s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.7;1" dur="2s" begin="1.33s" repeatCount="indefinite"/></text>
+            <text x="72" y="84">0<animateTransform attributeName="transform" type="translate" from="0 0" to="66 -24" dur="2s" begin="1.66s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.7;1" dur="2s" begin="1.66s" repeatCount="indefinite"/></text>
+          </g>
+        </svg>
+      </span>
+      <div>
+        <h1>Easy<span class="brand-bade">Bade</span><span class="brand-accent">Transcribe</span></h1>
+        <p class="tag" data-i18n="tag"></p>
+      </div>
+    </div>
+    <div class="topright">
+      <div class="lang-toggle">
+        <button class="lt" data-lang="tr">TR</button>
+        <button class="lt" data-lang="en">EN</button>
+        <button class="lt" data-lang="bs">BS</button>
+      </div>
+      <div id="engineStatus" class="engine-status"></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="transcribe" data-i18n="tab_transcribe"></button>
+    <button class="tab" data-tab="models" data-i18n="tab_models"></button>
+    <button class="tab" data-tab="history" data-i18n="tab_history"></button>
+    <button class="tab" data-tab="analyze" data-i18n="tab_analyze"></button>
+    <button class="tab" data-tab="system" data-i18n="tab_system"></button>
+    <button class="tab" data-tab="help" data-i18n="tab_help"></button>
+    <span class="tab-ink" id="tabInk"></span>
+  </nav>
+
+  <main>
+    <!-- TRANSCRIBE -->
+    <section id="tab-transcribe" class="panel active">
+      <div class="card drop" id="dropZone">
+        <input type="file" id="fileInput" hidden />
+        <div class="drop-inner">
+          <span class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </span>
+          <p id="fileLabel"></p>
+          <p class="hint" data-i18n="drop_hint"></p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label data-i18n="lbl_lang"></label>
+          <div class="select-wrap"><select id="language"></select></div>
+          <span class="hint" data-i18n="hint_lang"></span>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_task"></label>
+          <div class="select-wrap"><select id="task">
+            <option value="transcribe" data-i18n="task_transcribe"></option>
+            <option value="translate" data-i18n="task_translate"></option>
+          </select></div>
+          <span class="hint" id="taskHint"></span>
+        </div>
+        <div class="field grow">
+          <label data-i18n="lbl_model"></label>
+          <div class="select-wrap"><select id="modelSelect"></select></div>
+          <span class="hint" id="modelHint"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="primary" disabled><span data-i18n="btn_start"></span></button>
+        <button id="cancelBtn" class="ghost" data-i18n="btn_cancel" hidden></button>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap" hidden>
+        <div class="progress-head">
+          <span id="stageLabel"></span>
+          <span id="pctLabel">0%</span>
+        </div>
+        <div class="bar"><div id="bar" class="bar-fill"></div></div>
+        <details class="logbox">
+          <summary data-i18n="logbox"></summary>
+          <pre id="log"></pre>
+        </details>
+      </div>
+
+      <div id="resultWrap" class="result reveal" hidden>
+        <div class="result-head">
+          <strong data-i18n="result_title"></strong>
+          <div class="result-actions">
+            <button id="copyBtn" class="ghost sm" data-i18n="btn_copy"></button>
+            <button id="saveBtn" class="ghost sm" data-i18n="btn_save"></button>
+            <button id="revealBtn" class="ghost sm" data-i18n="btn_reveal"></button>
+          </div>
+        </div>
+        <textarea id="resultText" spellcheck="false"></textarea>
+        <p class="hint" id="savedHint"></p>
+      </div>
+    </section>
+
+    <!-- MODELS -->
+    <section id="tab-models" class="panel">
+      <div class="rec-banner" id="recBanner"></div>
+      <div id="modelList" class="model-list"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="tab-history" class="panel">
+      <div class="section-head">
+        <span class="hint" id="histCount"></span>
+        <button id="clearHistBtn" class="ghost sm" data-i18n="hist_clear"></button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- ANALYZE -->
+    <section id="tab-analyze" class="panel">
+      <p class="hint analyze-intro" data-i18n="an_intro"></p>
+      <div class="card">
+        <div class="field">
+          <label data-i18n="an_provider"></label>
+          <div class="select-wrap"><select id="provider">
+            <option value="cli" data-i18n="an_prov_sub"></option>
+            <option value="api" data-i18n="an_prov_api"></option>
+          </select></div>
+          <span class="hint" id="provHint"></span>
+          <div id="claudeSetup" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="card" id="apiCard" style="margin-top:14px">
+        <label data-i18n="an_apikey"></label>
+        <div class="apikey-row">
+          <input type="password" id="apiKey" placeholder="sk-ant-..." />
+          <button id="saveKeyBtn" class="ghost sm" data-i18n="an_apikey_save"></button>
+        </div>
+        <span class="hint" data-i18n="an_apikey_hint"></span>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="result-head" style="margin-bottom:8px">
+          <label data-i18n="an_source_label"></label>
+          <button id="useLastBtn" class="ghost sm" data-i18n="an_use_last"></button>
+        </div>
+        <textarea id="analyzeSource" data-i18n-ph="an_paste_ph" style="min-height:120px"></textarea>
+
+        <label style="margin-top:14px;display:block" data-i18n="an_prompt_label"></label>
+        <textarea id="analyzePrompt" data-i18n-ph="an_prompt_ph" style="min-height:80px"></textarea>
+
+        <div class="controls" style="margin-top:12px;align-items:flex-end">
+          <div class="field" id="apiModelField">
+            <label data-i18n="an_model"></label>
+            <div class="select-wrap"><select id="claudeModel"></select></div>
+          </div>
+          <div class="actions" style="margin:0">
+            <button id="analyzeBtn" class="primary"><span data-i18n="an_run"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="analyzeResultWrap" class="result reveal" hidden style="margin-top:16px">
+        <div class="result-head">
+          <strong data-i18n="an_result"></strong>
+          <div class="result-actions">
+            <button id="anCopyBtn" class="ghost sm" data-i18n="an_copy"></button>
+            <button id="anPdfBtn" class="ghost sm" data-i18n="an_pdf"></button>
+          </div>
+        </div>
+        <div id="analyzeResult" class="markdown"></div>
+      </div>
+    </section>
+
+    <!-- SYSTEM -->
+    <section id="tab-system" class="panel">
+      <div id="specsCard" class="card specs"></div>
+      <p class="hint" data-i18n="sys_note"></p>
+    </section>
+
+    <!-- HELP -->
+    <section id="tab-help" class="panel">
+      <div class="card help" id="helpBox"></div>
+    </section>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# deps & build output
+node_modules/
+dist/
+*.log
+
+# whisper.cpp source clone (vendored, ~100 MB) — built locally, see README
+vendor/
+
+# platform-specific prebuilt binaries (whisper-cli) — built locally, see README
+resources/bin/
+
+# generated iconset (kept: build/icon.png, build/icon-512.png, build/icon.icns)
+build/icon.iconset/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# transcription outputs
+*.srt.tmp
+*.16k.wav
