@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="build/icon.png" alt="EasyBadeTranscribe" width="160" height="160" />
+<img src="build/icon.png" alt="EasyBadeTranscribe" width="150" height="150" />
 
 # EasyBadeTranscribe
 
-**Ders kayıtlarını tamamen bilgisayarında, offline olarak yazıya çeviren masaüstü uygulaması.**
-Ses/video → metin + altyazı. Bulut yok, hesap yok, veri dışarı çıkmaz.
+**A desktop app that transcribes lecture recordings entirely on your own computer, offline.**
+Audio/video in, text and subtitles out. No cloud, no account, nothing leaves your machine.
 
 <p>
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-5b8cff?style=flat-square" alt="platform" />
@@ -18,124 +18,132 @@ Ses/video → metin + altyazı. Bulut yok, hesap yok, veri dışarı çıkmaz.
 </div>
 
 <p align="center">
-  <img src="docs/img/transcribe.png" alt="EasyBadeTranscribe arayüzü" width="860" />
+  <img src="docs/img/transcribe.png" alt="EasyBadeTranscribe interface" width="860" />
 </p>
 
 ---
 
-## Neden?
+## Download
 
-Ders kayıtlarını yazıya çevirmek için çoğu araç ya ücretli, ya kaydını buluta yüklemeni ister, ya da teknik kurulum gerektirir. **EasyBadeTranscribe** tek bir pencere açar, dosyanı sürükle-bırak yaparsın, gerisini yerel [whisper.cpp](https://github.com/ggerganov/whisper.cpp) halleder. İnternet, API anahtarı veya kayıt gerekmez — her şey kendi makinende çalışır.
+Grab the latest build from the [**Releases**](https://github.com/kayraobi/EasyBadeTranscribe/releases/latest) page.
 
-## ✨ Özellikler
+- **macOS (Apple Silicon):** download the `.dmg`, open it, and drag the app into Applications.
+  The build is unsigned, so on first launch right-click the app and choose **Open** to bypass Gatekeeper.
 
-- 🎙️ **Ses & video → metin** — `mp3`, `m4a`, `wav`, `mp4`, `mov`… bundled **ffmpeg** ile hepsi desteklenir.
-- 📄 **`.txt` + `.srt` çıktı** — düz metin ve zaman kodlu altyazı birlikte üretilir.
-- 🔒 **Tamamen offline** — transkripsiyon tümüyle cihazında; hiçbir ses dışarı gönderilmez.
-- ⚡ **GPU hızlandırma** — Apple Silicon'da **Metal**, Windows'ta donanım otomatik algılanır.
-- 🧠 **Akıllı model önerisi** — CPU/GPU/RAM'ine ve seçtiğin dile göre en uygun Whisper modelini önerir.
-- ⬇️ **Dahili model yöneticisi** — `tiny`'den `large-v3`'e modelleri uygulama içinden indir/sil.
-- 🌍 **Çok dilli** — herhangi bir dildeki kaydı yazıya çevir veya **İngilizceye çevir** (translate).
-- 🕑 **Geçmiş** — son transkripsiyonların kaydedilir, tek tıkla geri aç.
-- 🤖 **AI Analiz** — transkripti kendi yazdığın bir istemle **Claude**'a analiz ettir (özet, soru çıkar, vb.) — Claude Code aboneliği (ücretsiz) veya API anahtarı ile.
-- 🇹🇷🇬🇧🇧🇦 **Üç arayüz dili** — Türkçe, İngilizce, Boşnakça.
+Windows builds and an Intel macOS build can be produced from source — see [Development](#development).
 
-## 📸 Ekran görüntüleri
+## Why
+
+Most tools for turning lecture recordings into text are either paid, require uploading your recording to the cloud, or need a technical setup. EasyBadeTranscribe opens a single window, you drag a file in, and the local [whisper.cpp](https://github.com/ggerganov/whisper.cpp) engine does the rest. No internet, API key, or sign-up required — everything runs on your own machine.
+
+## Features
+
+- **Audio and video to text** — `mp3`, `m4a`, `wav`, `mp4`, `mov`, and more, all handled by a bundled ffmpeg.
+- **`.txt` and `.srt` output** — plain text and time-coded subtitles produced together.
+- **Fully offline** — transcription happens entirely on-device; no audio is ever sent anywhere.
+- **GPU acceleration** — Metal on Apple Silicon, automatic hardware detection on Windows.
+- **Smart model recommendation** — suggests the best Whisper model for your CPU/GPU/RAM and chosen language.
+- **Built-in model manager** — download and remove models from `tiny` to `large-v3` inside the app.
+- **Multilingual** — transcribe a recording in any language, or translate it to English.
+- **History** — your recent transcriptions are saved and reopen with one click.
+- **AI analysis** — send a transcript to Claude with a prompt you write yourself (summaries, questions, and so on), using a Claude Code subscription (free) or an API key.
+- **Three UI languages** — Turkish, English, and Bosnian.
+
+## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/img/models.png" alt="Model yöneticisi" /><p align="center"><b>Model yöneticisi</b></p></td>
-    <td width="50%"><img src="docs/img/system.png" alt="Donanım algılama" /><p align="center"><b>Donanım algılama & öneri</b></p></td>
+    <td width="50%"><img src="docs/img/models.png" alt="Model manager" /><p align="center"><b>Model manager</b></p></td>
+    <td width="50%"><img src="docs/img/system.png" alt="Hardware detection" /><p align="center"><b>Hardware detection and recommendation</b></p></td>
   </tr>
 </table>
 
-## ⚙️ Nasıl çalışır?
+## How it works
 
 ```
-  ses/video  ──►  ffmpeg  ──►  16 kHz mono WAV  ──►  whisper.cpp  ──►  .txt + .srt
- (mp3/mp4/…)      (dönüştür)                        (yerel model)        (kaydet)
+  audio/video  ──►  ffmpeg  ──►  16 kHz mono WAV  ──►  whisper.cpp  ──►  .txt + .srt
+  (mp3/mp4/…)      (convert)                          (local model)       (saved)
 ```
 
-1. Dosyanı bırak, dili ve modeli seç.
-2. ffmpeg kaydı whisper'ın beklediği 16 kHz mono WAV'a çevirir.
-3. whisper.cpp seçtiğin modelle (GPU varsa hızlandırılmış) metni üretir.
-4. Sonuç ekranda düzenlenebilir; `.txt` ve `.srt` olarak diske yazılır.
+1. Drop in a file, pick the language and model.
+2. ffmpeg converts the recording to the 16 kHz mono WAV that Whisper expects.
+3. whisper.cpp produces the text with your chosen model (GPU-accelerated when available).
+4. The result is editable on screen and written to disk as `.txt` and `.srt`.
 
-## 🧩 Whisper modelleri
+## Whisper models
 
-Modeller [Hugging Face](https://huggingface.co/ggerganov/whisper.cpp) üzerinden uygulama içinden indirilir ve `userData` klasöründe saklanır.
+Models are downloaded from [Hugging Face](https://huggingface.co/ggerganov/whisper.cpp) inside the app and stored in the `userData` folder.
 
-| Model | Boyut | ~RAM | Hız | Kalite | Not |
+| Model | Size | ~RAM | Speed | Quality | Note |
 |---|---|---|---|---|---|
-| Tiny | 75 MB | 1 GB | En hızlı | Düşük | Hızlı taslak / test |
-| Base | 142 MB | 1 GB | Çok hızlı | Orta-düşük | Zayıf makineler için güvenli |
-| Small | 466 MB | 2 GB | Hızlı | Orta | Türkçe için pratik minimum |
-| Medium | 1.5 GB | 3 GB | Orta | İyi | CPU makinelerde iyi denge |
-| **Large v3 Turbo** | 1.6 GB | 4 GB | Hızlı (GPU) | Çok iyi | **Önerilen** — large kalitesine yakın, çok daha hızlı |
-| Large v3 Turbo (Q5) | 574 MB | 2 GB | Hızlı | Çok iyi | Turbo'nun sıkıştırılmış hali |
-| Large v3 | 3.0 GB | 5 GB | Yavaş (GPU ister) | En yüksek | En doğru; güçlü GPU / bol RAM ister |
+| Tiny | 75 MB | 1 GB | Fastest | Low | Quick drafts / testing |
+| Base | 142 MB | 1 GB | Very fast | Low-mid | Safe for weak machines |
+| Small | 466 MB | 2 GB | Fast | Medium | Practical minimum for non-English |
+| Medium | 1.5 GB | 3 GB | Medium | Good | Good balance on CPU-only machines |
+| **Large v3 Turbo** | 1.6 GB | 4 GB | Fast (GPU) | Very good | **Recommended** — near-large quality, much faster |
+| Large v3 Turbo (Q5) | 574 MB | 2 GB | Fast | Very good | Compressed Turbo — small size, similar quality |
+| Large v3 | 3.0 GB | 5 GB | Slow (needs GPU) | Highest | Most accurate; needs a strong GPU / lots of RAM |
 
-## 🚀 Geliştirme
+## Development
 
-**Gereksinimler:** Node.js 18+, ve ilk kurulumda whisper.cpp'yi derlemek için bir C/C++ toolchain (macOS'ta Xcode Command Line Tools, Windows'ta CMake + Visual Studio Build Tools).
+**Requirements:** Node.js 18+, and a C/C++ toolchain to build whisper.cpp on first setup (Xcode Command Line Tools on macOS, CMake + Visual Studio Build Tools on Windows).
 
 ```bash
-# 1. depoyu klonla
+# 1. clone the repo
 git clone https://github.com/kayraobi/EasyBadeTranscribe.git
 cd EasyBadeTranscribe
 
-# 2. bağımlılıkları kur
+# 2. install dependencies
 npm install
 
-# 3. whisper.cpp'yi getir ve derle, çıkan whisper-cli'yi resources/bin/<os>-<arch>/ içine koy
-#    (whisper.cpp README'sindeki derleme adımlarını izle — macOS'ta Metal otomatik açılır)
-#    macOS örnek:
+# 3. fetch and build whisper.cpp, then place the resulting whisper-cli
+#    into resources/bin/<os>-<arch>/ (Metal is enabled automatically on macOS)
 git clone https://github.com/ggerganov/whisper.cpp vendor/whisper.cpp
 cmake -B vendor/whisper.cpp/build -S vendor/whisper.cpp
 cmake --build vendor/whisper.cpp/build --config Release
 mkdir -p resources/bin/mac-arm64
 cp vendor/whisper.cpp/build/bin/whisper-cli resources/bin/mac-arm64/
 
-# 4. çalıştır
+# 4. run
 npm start
 ```
 
-> `vendor/` (whisper.cpp kaynağı) ve `resources/bin/` (derlenmiş ikili) depoya dahil değildir;
-> yukarıdaki adımlarla yerel olarak üretilir.
+> `vendor/` (the whisper.cpp source) and `resources/bin/` (the compiled binary) are not committed;
+> they are produced locally with the steps above.
 
-### İkonu yeniden üretmek
+### Regenerating the icon
 
 ```bash
-npx electron scripts/make-icon.js   # assets/icon.svg → build/icon.png + build/icon.icns
+npx electron scripts/make-icon.js   # assets/icon.svg -> build/icon.png + build/icon.icns
 ```
 
-### Paketleme
+### Packaging
 
 ```bash
 npm run dist:mac   # .dmg (arm64 + x64)
-npm run dist:win   # .exe (NSIS kurulum)
+npm run dist:win   # .exe (NSIS installer)
 ```
 
-## 📁 Proje yapısı
+## Project structure
 
 ```
 src/
-  main.js        Electron ana süreç — IPC, indirme, transkripsiyon orkestrasyonu
-  preload.js     Güvenli IPC köprüsü (contextBridge)
-  whisper.js     ffmpeg dönüşümü + whisper.cpp çağrısı
-  models.js      Model kataloğu + indirme yöneticisi
-  hardware.js    CPU/GPU/RAM algılama + model önerisi
-  renderer/      Arayüz (HTML/CSS/JS) + TR/EN/BS i18n
-assets/icon.svg  Uygulama ikonu (kaynak)
-scripts/         İkon ve ekran görüntüsü üreticileri
+  main.js        Electron main process — IPC, downloads, transcription orchestration
+  preload.js     Secure IPC bridge (contextBridge)
+  whisper.js     ffmpeg conversion + whisper.cpp invocation
+  models.js      Model catalog + download manager
+  hardware.js    CPU/GPU/RAM detection + model recommendation
+  renderer/      UI (HTML/CSS/JS) + TR/EN/BS i18n
+assets/icon.svg  App icon (source)
+scripts/         Icon and screenshot generators
 ```
 
-## 🔐 Gizlilik
+## Privacy
 
-Ses dosyaların ve transkriptlerin **cihazından hiç ayrılmaz**. Tek ağ trafiği, senin başlattığın model indirmeleri (Hugging Face) ve — yalnızca AI Analiz özelliğini kullanırsan — Claude'a gönderdiğin metindir.
+Your audio files and transcripts never leave your device. The only network traffic is the model downloads you start (from Hugging Face) and — only if you use the AI analysis feature — the text you send to Claude.
 
-## 📝 Lisans
+## License
 
 [MIT](LICENSE) © 2026 Kayra Yılmaz
 
-<div align="center"><sub>whisper.cpp ve ffmpeg ile ❤️ ile yapıldı.</sub></div>
+<div align="center"><sub>Built with whisper.cpp and ffmpeg.</sub></div>
