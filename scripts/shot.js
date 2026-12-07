@@ -58,11 +58,11 @@ window.api = {
 };
 `;
 
-const SAMPLE_TRANSCRIPT = `Bugünkü dersimizde ağ katmanındaki yönlendirme (routing) algoritmalarını ele alacağız. Öncelikle bir paketin kaynaktan hedefe nasıl ulaştığını, yönlendiricilerin yönlendirme tablolarını nasıl oluşturduğunu inceleyeceğiz.
+const SAMPLE_TRANSCRIPT = `Herkese merhaba, podcastimizin yeni bölümüne hoş geldiniz. Bugün konuğumuzla uzaktan çalışmanın getirdiği alışkanlıklardan ve günlük rutinleri nasıl kurduğumuzdan konuşacağız.
 
-Dijkstra algoritması, her düğümden diğer tüm düğümlere giden en kısa yolu bulmak için kullanılır. Bağlantı durumu (link-state) yönlendirmesinin temelini oluşturur; her yönlendirici, ağın tamamının topolojisini bilir ve en kısa yol ağacını kendisi hesaplar.
+Bence en büyük fark, işe başlamadan önce sabah kısa bir yürüyüş yapmaya başlamam oldu. Zihnimi topluyor, güne çok daha planlı giriyorum. Küçük bir alışkanlık ama etkisi gerçekten büyük.
 
-Buna karşılık mesafe-vektör (distance-vector) yönlendirmesinde her yönlendirici yalnızca komşularından gelen bilgiyi kullanır. Bellman-Ford denklemi ile tablolarını kademeli olarak günceller...`;
+Kesinlikle katılıyorum. Bir de gün içinde bildirimleri kapatmak odaklanmamı epey kolaylaştırdı. Önemli işleri sabahın ilk saatlerine almak verimi belirgin şekilde artırdı...`;
 
 const SHOTS = [
   {
@@ -71,12 +71,12 @@ const SHOTS = [
     js: `
       // show a selected file + a finished transcript result
       (function(){
-        var fl = document.getElementById('fileLabel'); if (fl) fl.textContent = 'Networkweek10.2.m4a';
+        var fl = document.getElementById('fileLabel'); if (fl) fl.textContent = 'podcast-bolum12.m4a';
         var drop = document.getElementById('dropZone'); if (drop) drop.classList.add('has-file');
         var sb = document.getElementById('startBtn'); if (sb) sb.disabled = false;
         var rw = document.getElementById('resultWrap'); if (rw) rw.hidden = false;
         var rt = document.getElementById('resultText'); if (rt) rt.value = ${AS(SAMPLE_TRANSCRIPT)};
-        var sh = document.getElementById('savedHint'); if (sh) sh.textContent = 'Kaydedildi · Networkweek10.2_1796288254242.txt + .srt';
+        var sh = document.getElementById('savedHint'); if (sh) sh.textContent = 'Kaydedildi · podcast-bolum12_1796288254242.txt + .srt';
       })();
     `,
   },
