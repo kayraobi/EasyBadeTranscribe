@@ -74,7 +74,8 @@ const SHOTS = [
         var fl = document.getElementById('fileLabel'); if (fl) fl.textContent = 'podcast-bolum12.m4a';
         var drop = document.getElementById('dropZone'); if (drop) drop.classList.add('has-file');
         var sb = document.getElementById('startBtn'); if (sb) sb.disabled = false;
-        var rw = document.getElementById('resultWrap'); if (rw) rw.hidden = false;
+        var rw = document.getElementById('resultWrap');
+        if (rw) { rw.hidden = false; rw.style.animation = 'none'; rw.style.opacity = '1'; rw.style.transform = 'none'; }
         var rt = document.getElementById('resultText'); if (rt) rt.value = ${AS(SAMPLE_TRANSCRIPT)};
         var sh = document.getElementById('savedHint'); if (sh) sh.textContent = 'Kaydedildi · podcast-bolum12_1796288254242.txt + .srt';
       })();
@@ -96,7 +97,7 @@ async function capture(win, shot) {
     })();
   `);
   if (shot.js) await win.webContents.executeJavaScript(shot.js);
-  await new Promise((r) => setTimeout(r, 450));
+  await new Promise((r) => setTimeout(r, 1200));
   const img = await win.webContents.capturePage();
   fs.writeFileSync(path.join(OUT, shot.name + '.png'), img.toPNG());
   console.log('wrote docs/img/' + shot.name + '.png');
